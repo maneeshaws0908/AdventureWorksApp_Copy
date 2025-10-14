@@ -27,7 +27,7 @@ AdventureWorksApp/
 
 - .NET 8.0 SDK
 - SQL Server (on-premises or cloud)
-- AdventureWorks 2022 database
+- AdventureWorks 2019 database
 - Visual Studio Code or Visual Studio
 
 ## Getting Started
@@ -50,7 +50,7 @@ dotnet restore
 Update the connection string in `Data/AdventureWorksContext.cs`:
 
 ```csharp
-var connectionString = "Server=YOUR_SERVER;Database=AdventureWorks2022;User Id=YOUR_USERNAME;Password=YOUR_PASSWORD;TrustServerCertificate=true;";
+var connectionString = "Server=shmanee-sqlserver-db.c2bo0egmgcrj.us-east-1.rds.amazonaws.com;Database=AdventureWorks2019;User Id=admin;Password=<your-password>;TrustServerCertificate=true;";
 ```
 
 ### 4. Create Stored Procedures

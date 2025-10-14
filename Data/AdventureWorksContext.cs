@@ -11,7 +11,7 @@ namespace AdventureWorksApp.Data
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             // Replace with your SQL Server connection details
-            var connectionString = "Server=54.91.129.121;Database=AdventureWorks2022;User Id=maneesh;Password=Test1234;TrustServerCertificate=true;";
+            var connectionString = "Server=shmanee-sqlserver-db.c2bo0egmgcrj.us-east-1.rds.amazonaws.com;Database=AdventureWorks2019;User Id=admin;Password=<your-password>;TrustServerCertificate=true;";
             optionsBuilder.UseSqlServer(connectionString);
         }
 
