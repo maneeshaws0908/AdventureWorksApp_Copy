@@ -1,0 +1,117 @@
+@model CarStore.Domain.Cars.Car
+
+@{
+    ViewData["Title"] = Model.DisplayName;
+}
+
+<div class="row">
+    <div class="col-md-6">
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" class="img-fluid rounded" alt="@Model.DisplayName">
+        }
+        else
+        {
+            <div class="bg-light d-flex align-items-center justify-content-center rounded" style="height: 400px;">
+                <span class="text-muted h4">No Image Available</span>
+            </div>
+        }
+    </div>
+    <div class="col-md-6">
+        <h1>@Model.DisplayName</h1>
+        
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Vehicle Details</h5>
+                <table class="table table-borderless">
+                    <tr>
+                        <td><strong>Make:</strong></td>
+                        <td>@Model.Make</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Model:</strong></td>
+                        <td>@Model.Model</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Year:</strong></td>
+                        <td>@Model.Year</td>
+                    </tr>
+                    <tr>
+                        <td><strong>VIN:</strong></td>
+                        <td>@Model.VIN</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Brand:</strong></td>
+                        <td>@Model.Brand?.Name</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Body Type:</strong></td>
+                        <td>@Model.BodyType?.Name</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Condition:</strong></td>
+                        <td>@Model.Condition?.Name</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fuel Type:</strong></td>
+                        <td>@Model.FuelType?.Name</td>
+                    </tr>
+                    @if (!string.IsNullOrEmpty(Model.Color))
+                    {
+                        <tr>
+                            <td><strong>Color:</strong></td>
+                            <td>@Model.Color</td>
+                        </tr>
+                    }
+                    <tr>
+                        <td><strong>Mileage:</strong></td>
+                        <td>@Model.Mileage.ToString("N0") miles</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Price:</strong></td>
+                        <td class="h4 text-primary">@Model.Price.ToString("C")</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="mt-3">
+            @if (Model.IsInStock)
+            {
+                <span class="badge bg-success fs-6 me-2">In Stock (@Model.Quantity available)</span>
+                @if (Model.IsLowInStock)
+                {
+                    <span class="badge bg-warning fs-6">Low Stock</span>
+                }
+            }
+            else
+            {
+                <span class="badge bg-danger fs-6">Out of Stock</span>
+            }
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.Description))
+        {
+            <div class="mt-4">
+                <h5>Description</h5>
+                <p>@Model.Description</p>
+            </div>
+        }
+
+        <div class="mt-4">
+            @if (Model.IsInStock)
+            {
+                <a href="@Url.Action("Contact", new { id = Model.Id })" class="btn btn-success btn-lg me-2">Contact Dealer</a>
+                <a href="@Url.Action("TestDrive", new { id = Model.Id })" class="btn btn-outline-primary">Schedule Test Drive</a>
+            }
+            else
+            {
+                <button class="btn btn-secondary btn-lg" disabled>Currently Unavailable</button>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="@Url.Action("Index")" class="btn btn-outline-secondary">← Back to Inventory</a>
+</div>

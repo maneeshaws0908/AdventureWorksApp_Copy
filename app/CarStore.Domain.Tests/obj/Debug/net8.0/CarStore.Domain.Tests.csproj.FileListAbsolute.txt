@@ -1,0 +1,5 @@
+/Users/shmanee/CarStore/app/CarStore.Domain.Tests/obj/Debug/net8.0/CarStore.Domain.Tests.csproj.AssemblyReference.cache
+/Users/shmanee/CarStore/app/CarStore.Domain.Tests/obj/Debug/net8.0/CarStore.Domain.Tests.GeneratedMSBuildEditorConfig.editorconfig
+/Users/shmanee/CarStore/app/CarStore.Domain.Tests/obj/Debug/net8.0/CarStore.Domain.Tests.AssemblyInfoInputs.cache
+/Users/shmanee/CarStore/app/CarStore.Domain.Tests/obj/Debug/net8.0/CarStore.Domain.Tests.AssemblyInfo.cs
+/Users/shmanee/CarStore/app/CarStore.Domain.Tests/obj/Debug/net8.0/CarStore.Domain.Tests.csproj.CoreCompileInputs.cache

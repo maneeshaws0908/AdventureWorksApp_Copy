@@ -1,0 +1,99 @@
+@model CarStore.Domain.Cars.Car
+
+@{
+    ViewData["Title"] = "Schedule Test Drive - " + Model.DisplayName;
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h1>Schedule Test Drive</h1>
+        <h3 class="text-primary">@Model.DisplayName</h3>
+        
+        <div class="alert alert-info">
+            <h5>🚗 Test Drive Information</h5>
+            <ul class="mb-0">
+                <li>Valid driver's license required</li>
+                <li>Must be 21+ years old</li>
+                <li>Test drives are 30 minutes maximum</li>
+                <li>Insurance coverage provided during test drive</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5>📅 Available Time Slots</h5>
+            </div>
+            <div class="card-body">
+                <form>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Your Name</label>
+                            <input type="text" class="form-control" placeholder="John Smith" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" placeholder="(555) 123-4567" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" placeholder="john@example.com" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Driver's License #</label>
+                            <input type="text" class="form-control" placeholder="D123456789" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Select Time Slot</label>
+                        @foreach (var slot in ViewBag.AvailableSlots)
+                        {
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="timeSlot" value="@slot" id="slot@(Array.IndexOf(ViewBag.AvailableSlots, slot))">
+                                <label class="form-check-label" for="slot@(Array.IndexOf(ViewBag.AvailableSlots, slot))">
+                                    @slot
+                                </label>
+                            </div>
+                        }
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Special Requests (Optional)</label>
+                        <textarea class="form-control" rows="3" placeholder="Any specific features you'd like to test or questions about the vehicle..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg">Schedule Test Drive</button>
+                    <a href="@Url.Action("Details", new { id = Model.Id })" class="btn btn-outline-secondary">Back to Vehicle</a>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <img src="@Model.ImageUrl" class="card-img-top" alt="@Model.DisplayName" style="height: 200px; object-fit: cover;">
+            <div class="card-body">
+                <h5 class="card-title">@Model.DisplayName</h5>
+                <p class="card-text">
+                    <strong>Price:</strong> @Model.Price.ToString("C")<br>
+                    <strong>Mileage:</strong> @Model.Mileage.ToString("N0") miles<br>
+                    <strong>Fuel Type:</strong> @Model.FuelType?.Name
+                </p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h6>📍 Test Drive Location</h6>
+            </div>
+            <div class="card-body">
+                <p><strong>CarStore Dealership</strong><br>
+                123 Main Street<br>
+                Your City, State 12345<br>
+                <small class="text-muted">Please arrive 15 minutes early</small></p>
+            </div>
+        </div>
+    </div>
+</div>

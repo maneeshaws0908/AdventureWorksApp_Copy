@@ -1,0 +1,81 @@
+@model CarStore.Domain.Cars.Car
+
+@{
+    ViewData["Title"] = "Contact Dealer - " + Model.DisplayName;
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h1>Contact Dealer</h1>
+        <h3 class="text-primary">@Model.DisplayName</h3>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>🚗 Your Dealer Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Dealer:</strong> @ViewBag.DealerInfo.Name</p>
+                        <p><strong>Phone:</strong> <a href="tel:@ViewBag.DealerInfo.Phone">@ViewBag.DealerInfo.Phone</a></p>
+                        <p><strong>Email:</strong> <a href="mailto:@ViewBag.DealerInfo.Email">@ViewBag.DealerInfo.Email</a></p>
+                        <p><strong>Location:</strong> @ViewBag.DealerInfo.Location</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Vehicle Price:</strong> <span class="h5 text-success">@Model.Price.ToString("C")</span></p>
+                        <p><strong>Stock Status:</strong> 
+                            @if (Model.IsInStock)
+                            {
+                                <span class="badge bg-success">@Model.Quantity Available</span>
+                            }
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5>📞 Contact Form</h5>
+            </div>
+            <div class="card-body">
+                <form>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Your Name</label>
+                            <input type="text" class="form-control" placeholder="John Smith" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" placeholder="(555) 123-4567" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control" placeholder="john@example.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-control" rows="4" placeholder="I'm interested in the @Model.DisplayName. Please contact me with more information about pricing and availability.">I'm interested in the @Model.DisplayName. Please contact me with more information about pricing and availability.</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-lg">Send Message</button>
+                    <a href="@Url.Action("Details", new { id = Model.Id })" class="btn btn-outline-secondary">Back to Vehicle</a>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <img src="@Model.ImageUrl" class="card-img-top" alt="@Model.DisplayName" style="height: 200px; object-fit: cover;">
+            <div class="card-body">
+                <h5 class="card-title">@Model.DisplayName</h5>
+                <p class="card-text">
+                    <strong>Price:</strong> @Model.Price.ToString("C")<br>
+                    <strong>Mileage:</strong> @Model.Mileage.ToString("N0") miles<br>
+                    <strong>VIN:</strong> @Model.VIN
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

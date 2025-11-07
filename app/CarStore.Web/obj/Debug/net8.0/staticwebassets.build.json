@@ -1,0 +1,19 @@
+{
+  "Version": 1,
+  "Hash": "jBqDSoKq4+jA+jSt5riMLrKgZaKeKPMJRViTH6nc+Xs=",
+  "Source": "CarStore.Web",
+  "BasePath": "_content/CarStore.Web",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "CarStore.Web/wwwroot",
+      "Source": "CarStore.Web",
+      "ContentRoot": "/Users/shmanee/CarStore/app/CarStore.Web/wwwroot/",
+      "BasePath": "_content/CarStore.Web",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": []
+}
